@@ -1,0 +1,182 @@
+.personal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  border-bottom: 1px solid var(--line, #deded5);
+  padding: 12px 0 22px;
+  margin-bottom: 30px;
+}
+.remember-login {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px !important;
+  font-size: 13px;
+}
+.remember-login input {
+  width: 17px !important;
+  height: 17px;
+  margin: 0;
+  accent-color: #284b39;
+}
+.session-check {
+  padding: 40px;
+  max-width: 800px;
+  margin: 60px auto;
+  display: grid;
+  gap: 20px;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #657fda;
+  outline-offset: 3px;
+}
+.personal-nav a {
+  font-size: 14px;
+}
+.personal-form {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+}
+.personal-form label {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+.personal-form input,
+.personal-form select,
+.personal-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d5d8cf;
+  border-radius: 5px;
+  background: #fff;
+  color: #23352d;
+  font: inherit;
+  box-sizing: border-box;
+}
+.personal-form select {
+  max-width: 180px;
+}
+.personal-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+.personal-form small {
+  color: #68756b;
+  line-height: 1.6;
+}
+.personal-form fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+}
+.personal-form .btn {
+  justify-self: start;
+}
+.personal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+.book-personal {
+  margin-bottom: 44px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid #deded5;
+}
+.book-personal h2 {
+  margin-top: 30px;
+}
+.personal-invite {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.review-status {
+  color: #355c46;
+  background: #eaf0e7;
+  padding: 12px 16px;
+  border-radius: 5px;
+}
+.personal-list {
+  display: grid;
+  gap: 20px;
+}
+.personal-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 26px;
+  border: 1px solid #deded5;
+  border-radius: 6px;
+}
+.personal-card h2 {
+  margin: 0 0 8px;
+  font-size: 23px;
+}
+.personal-card-info {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.personal-card-info > p {
+  margin: 8px 0 16px;
+}
+.review-comment {
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+.account-panel {
+  max-width: 600px;
+  padding: 30px;
+  border: 1px solid #deded5;
+  border-radius: 6px;
+}
+.account-panel h2 {
+  margin-top: 0;
+}
+.account-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0;
+}
+.account-tabs button {
+  background: transparent;
+  border: 1px solid #deded5;
+  padding: 10px 14px;
+  border-radius: 5px;
+  font: inherit;
+  cursor: pointer;
+}
+.account-tabs button[aria-pressed="true"] {
+  color: #fff;
+  background: #284b39;
+}
+@media (max-width: 600px) {
+  .account-panel {
+    padding: 20px;
+  }
+  .personal-card {
+    padding: 18px;
+    gap: 16px;
+  }
+  .personal-card h2 {
+    font-size: 19px;
+  }
+  .personal-actions .btn {
+    font-size: 12px;
+  }
+  .public-header nav {
+    flex-wrap: wrap;
+  }
+}

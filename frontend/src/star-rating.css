@@ -1,0 +1,90 @@
+.star-rating {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.star-rating legend {
+  margin-bottom: 8px;
+}
+.star-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.star-rating-stars {
+  display: flex;
+  gap: 2px;
+}
+.rating-star {
+  position: relative;
+  width: 48px;
+  height: 48px;
+}
+.rating-star > svg,
+.rating-star-fill svg {
+  width: 40px;
+  height: 40px;
+  margin: 4px;
+  stroke-width: 1.5;
+}
+.rating-star-outline {
+  color: #24594a;
+}
+.rating-star-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: #24594a;
+}
+.rating-star-fill svg {
+  fill: #78ad92;
+}
+.rating-star label {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  cursor: pointer;
+}
+.rating-star .rating-left {
+  left: 0;
+}
+.rating-star .rating-right {
+  right: 0;
+}
+.rating-star .rating-whole {
+  left: 0;
+  width: 100%;
+}
+.rating-star input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.rating-star label:has(input:focus-visible) {
+  outline: 3px solid #276347;
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+.star-rating:disabled {
+  opacity: 0.6;
+}
+.star-rating:disabled label {
+  cursor: wait;
+}
+.star-rating small {
+  display: block;
+  margin-top: 8px;
+  color: #4d6558;
+}
+.star-rating output {
+  font-weight: 600;
+  color: #28513d;
+}

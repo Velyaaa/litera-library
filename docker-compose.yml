@@ -1,0 +1,74 @@
+services:
+  web:
+    build: .
+    image: online-library-web:0.6.0
+    container_name: library_web
+    env_file: .env
+    environment:
+      DATABASE_URL: ''
+      DB_HOST: mssql_db
+      DB_DRIVER: ODBC Driver 18 for SQL Server
+      MINIO_ENDPOINT: storage:9000
+      SMTP_HOST: mailpit
+    ports:
+      - '127.0.0.1:${APP_PORT:-8000}:8000'
+    depends_on:
+      mssql_db:
+        condition: service_healthy
+      minio_storage:
+        condition: service_started
+      mailpit:
+        condition: service_started
+    healthcheck:
+      test: ['CMD', 'python', '-c', 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/health", timeout=5)']
+      interval: 10s
+      timeout: 7s
+      retries: 12
+      start_period: 30s
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    restart: unless-stopped
+  mssql_db:
+    build: ./docker/mssql
+    image: online-library-mssql:2022-fts
+    container_name: library_mssql
+    environment:
+      ACCEPT_EULA: 'Y'
+      MSSQL_SA_PASSWORD: ${DB_PASSWORD:?Run setup.ps1 first}
+    ports:
+      - '127.0.0.1:1433:1433'
+    volumes:
+      - mssql_data:/var/opt/mssql
+    healthcheck:
+      test: ['CMD-SHELL', '/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -C -Q "SELECT 1" -b -o /dev/null']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    restart: unless-stopped
+  minio_storage:
+    image: minio/minio@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+    container_name: library_minio
+    networks:
+      default:
+        aliases: [storage]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-admin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Run setup.ps1 first}
+    ports:
+      - '127.0.0.1:9000:9000'
+      - '127.0.0.1:9001:9001'
+    command: server /data --console-address ':9001'
+    volumes:
+      - minio_data:/data
+    restart: unless-stopped
+  mailpit:
+    image: axllent/mailpit:v1.27.10
+    container_name: library_mailpit
+    ports:
+      - '127.0.0.1:1025:1025'
+      - '127.0.0.1:8025:8025'
+    restart: unless-stopped
+volumes:
+  mssql_data:
+  minio_data:

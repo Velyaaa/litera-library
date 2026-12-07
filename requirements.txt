@@ -1,0 +1,13 @@
+fastapi==0.141.1
+uvicorn[standard]==0.52.1
+SQLAlchemy==2.0.51
+pyodbc==5.3.0
+pydantic[email]==2.13.4
+python-dotenv==1.2.2
+PyJWT==2.15.1
+pwdlib[argon2]==0.4.2
+minio==7.2.20
+python-multipart==0.0.34
+pypdf==6.21.4
+Pillow==12.3.0
+defusedxml==0.7.1

@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label": "Litera: Docker start", "type": "shell", "command": ".\\start.ps1", "problemMatcher": []},
+    {"label": "Litera: Frontend build", "type": "shell", "command": ".\\build_frontend.ps1", "problemMatcher": []},
+    {"label": "Litera: Tests", "type": "shell", "command": ".\\venv\\Scripts\\python.exe -m pytest -q", "problemMatcher": []}
+  ]
+}

@@ -1,0 +1,49 @@
+.env
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+tmp/
+*.log
+*.db
+frontend/node_modules/
+frontend/dist/
+.local-admin.txt
+frontend/public/pdfjs/
+backups/
+.vs/
+*.pyproj.user
+*.suo
+
+# Environment secrets and private credentials
+.env.*
+!.env.example
+.local-*
+*.pem
+*.key
+
+# Local caches and build output
+.venv/
+.pnpm-store/
+.freebuff/
+obj/
+temp/
+*.log.*
+.coverage
+htmlcov/
+coverage.xml
+test-results/
+playwright-report/
+
+# Coursework documents and working notes
+/Звіт/
+*.docx
+*.pdf
+/REQUIREMENTS_REVIEW.md
+/UX_REVIEW.md
+
+# Legacy standalone page and one-off data preparation scripts
+/static/
+/tools/create_reader_demo.py
+/tools/seed_reader_demo.py
+/tools/test_db.py

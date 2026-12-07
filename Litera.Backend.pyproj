@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{B9D5F85A-C28E-4A91-87B9-63202945D654}</ProjectGuid>
+    <ProjectHome>.</ProjectHome>
+    <StartupFile>tools\run_server.py</StartupFile>
+    <WorkingDirectory>$(MSBuildProjectDirectory)</WorkingDirectory>
+    <OutputPath>.</OutputPath>
+    <Name>Litera</Name>
+    <RootNamespace>backend</RootNamespace>
+    <LaunchProvider>Standard Python launcher</LaunchProvider>
+    <InterpreterId>MSBuild|venv|$(MSBuildProjectFullPath)</InterpreterId>
+    <SearchPath>$(MSBuildProjectDirectory)</SearchPath>
+    <BaseIntermediateOutputPath>tmp\visual-studio\</BaseIntermediateOutputPath>
+    <IntermediateOutputPath>tmp\visual-studio\$(Configuration)\</IntermediateOutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DebugSymbols>true</DebugSymbols>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="backend\**\*.py" />
+    <Compile Include="tests\**\*.py" />
+    <Compile Include="tools\**\*.py" />
+    <Content Include="frontend\src\**\*;frontend\scripts\**\*" />
+    <Content Include="frontend\index.html;frontend\package.json;frontend\pnpm-lock.yaml;frontend\pnpm-workspace.yaml;frontend\vite.config.js" />
+    <Content Include="tools\public_books.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <Interpreter Include="venv\">
+      <Id>venv</Id>
+      <Description>Python (project venv)</Description>
+      <InterpreterPath>Scripts\python.exe</InterpreterPath>
+      <WindowsInterpreterPath>Scripts\pythonw.exe</WindowsInterpreterPath>
+      <LibraryPath>Lib\</LibraryPath>
+      <Version>3.14</Version>
+      <Architecture>X64</Architecture>
+      <PathEnvironmentVariable>PYTHONPATH</PathEnvironmentVariable>
+    </Interpreter>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="backend\" />
+    <Folder Include="backend\core\" />
+    <Folder Include="backend\db\" />
+    <Folder Include="backend\routers\" />
+    <Folder Include="backend\schemas\" />
+    <Folder Include="backend\services\" />
+    <Folder Include="frontend\" />
+    <Folder Include="frontend\scripts\" />
+    <Folder Include="frontend\src\" />
+    <Folder Include="tests\" />
+    <Folder Include="tools\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">18.0</VisualStudioVersion>
+    <PythonToolsTargets>$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets</PythonToolsTargets>
+  </PropertyGroup>
+  <Import Project="$(PythonToolsTargets)" />
+  <Target Name="CoreCompile">
+    <Exec Command="&quot;$(MSBuildProjectDirectory)\venv\Scripts\python.exe&quot; -m compileall -q backend tools tests" WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
+</Project>
